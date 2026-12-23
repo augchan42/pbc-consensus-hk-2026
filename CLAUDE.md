@@ -26,7 +26,7 @@ No test framework is configured yet.
 
 ### Computation Pipeline
 
-The core engine is entirely client-computable (no API calls). The server page pre-computes an initial result and passes it serialized to the client component.
+The core engine is entirely client-computable and makes no API calls. The oracle endpoint and the on-chain commitment are separate; see "Oracle API and On-Chain Commitment". The server page pre-computes an initial result and passes it serialized to the client component.
 
 **Entry point:** `computePlumBlossom({ date })` in `src/lib/plumBlossomComputer/engine/compute.ts`
 
@@ -45,6 +45,12 @@ The computation runs through layered modules:
 ### Client Interaction
 
 `PlumBlossomClient` (`src/app/[locale]/plum-blossom/PlumBlossomClient.tsx`) renders a grid of data panels and a reasoning tree. Users can accept/reject reasoning branches, which triggers `recomputeWithToggles()` to resynthesize the overall bias without recomputing cosmology.
+
+### Oracle API and On-Chain Commitment
+
+- `GET /api/oracle` (`src/app/api/oracle/route.ts`) runs the engine for the current time and returns the bias, confidence, hexagram and hashes (`src/lib/oracleHash.ts`)
+- `src/lib/wallet.ts` connects the browser wallet, switches chain and returns the registry contract
+- The contract is `contracts/CosmicCommitmentRegistry.sol`, deployed with Hardhat (`hardhat.config.ts`, `contracts/scripts/deploy.ts`). Deploy steps are in `README.md`; environment variables are in `.env.example`
 
 ### Hatcher Interlinear Gloss
 
